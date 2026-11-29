@@ -83,3 +83,43 @@ body[data-layout="b"] .more li {
 }
 body[data-layout="b"] .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
 body[data-layout="b"] .more p { flex: 1; }
+
+/* ---------- Review 3: chose Layout B, added polish (peer issue #1) ---------- */
+.site-header { position: sticky; top: 0; z-index: 5; border-top: 4px solid var(--accent); }
+nav a { text-decoration: none; font-weight: 600; padding: .25rem 0; border-bottom: 2px solid transparent; }
+nav a:hover { border-bottom-color: var(--accent); }
+
+.intro {
+  margin-top: 1.5rem; padding: 2rem 1.5rem; border-radius: 16px;
+  background: linear-gradient(135deg, #e8f1f8 0%, #fbfaf7 70%);
+  border: 1px solid var(--line);
+}
+
+h2 { position: relative; padding-bottom: .4rem; }
+h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3rem; height: 3px; border-radius: 2px; background: var(--accent); }
+
+.status { background: #fff1d6; color: #7a4100; padding: .1rem .55rem; border-radius: 999px; letter-spacing: 0; text-transform: none; }
+
+body[data-layout="b"] .case,
+body[data-layout="b"] .more li {
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 1px 2px rgba(29, 35, 42, .06);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+body[data-layout="b"] .case:hover,
+body[data-layout="b"] .more li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(29, 35, 42, .12);
+}
+
+.links a, .more li > a {
+  display: inline-block; padding: .3rem .8rem; border: 1px solid var(--accent);
+  border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 600;
+}
+.links a:hover, .more li > a:hover { background: var(--accent); color: var(--accent-ink); }
+.more li > a { align-self: flex-start; }
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-layout="b"] .case, body[data-layout="b"] .more li { transition: none; }
+  body[data-layout="b"] .case:hover, body[data-layout="b"] .more li:hover { transform: none; }
+}
