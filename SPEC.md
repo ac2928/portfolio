@@ -107,7 +107,7 @@ Chose **B · Project dashboard** and removed the A/B switch. My reader is a prof
 | Phone: home + research | Readable, no sideways scrolling, menu works |
 | Links | All 3 posting links, case-study link and creative-project link work |
 
-**Not checked yet:** the reviewer retrying after the styling change (asked in issue #1), screen reader.
+**Reviewer re-check:** the classmate re-opened the site and confirmed it looks more polished and finished; issue #1 closed. **Not checked yet:** screen reader.
 
 ### Next
 Get the reviewer's retry and close issue #1; have a classmate do the find-my-work task on the final version for Review 4.
