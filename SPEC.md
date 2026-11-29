@@ -95,7 +95,7 @@ Chose **B · Project dashboard** and removed the A/B switch. My reader is a prof
 - The research page explains why I chose AI research, quotes each posting, and shows dates I checked them. My full personal reflection stays private in Canvas.
 
 ### Changed
-- Peer review (Joseph, issue #1) said to add more styling detail. I added a sticky header with an accent bar, a highlighted intro, cards that lift on hover, pill buttons and colored "in progress" labels (commit linked in the issue).
+- Peer review (classmate, issue #1) said to add more styling detail. I added a sticky header with an accent bar, a highlighted intro, cards that lift on hover, pill buttons and colored "in progress" labels (commit linked in the issue).
 - Added a career research page with my three postings, linked from the menu and the intro.
 - Updated the group case study with my built intake form (18 tests, PR #2).
 
@@ -107,7 +107,7 @@ Chose **B · Project dashboard** and removed the A/B switch. My reader is a prof
 | Phone: home + research | Readable, no sideways scrolling, menu works |
 | Links | All 3 posting links, case-study link and creative-project link work |
 
-**Not checked yet:** Joseph retrying after the styling change (asked in issue #1), screen reader.
+**Not checked yet:** the reviewer retrying after the styling change (asked in issue #1), screen reader.
 
 ### Next
-Get Joseph's retry and close issue #1; have a classmate do the find-my-work task on the final version for Review 4.
+Get the reviewer's retry and close issue #1; have a classmate do the find-my-work task on the final version for Review 4.
