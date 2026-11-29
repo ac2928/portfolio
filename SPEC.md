@@ -80,3 +80,34 @@ Claude (chat assistant) explained the assignment and helped organize my decision
 
 ### Help received
 - Claude drafted the page code from my content and decisions (reader, layouts, intro in my words, résumé version). I ran the keyboard, phone and link checks myself.
+
+## 3 Integrated Build
+
+**Live site:** https://ac2928.github.io/portfolio/ · **Career research page:** https://ac2928.github.io/portfolio/research.html · **Repo:** https://github.com/ac2928/portfolio
+**Peer issue:** https://github.com/ac2928/portfolio/issues/1 · **Changes:** https://github.com/ac2928/portfolio/commits/main
+
+### Layout decision
+Chose **B · Project dashboard** and removed the A/B switch. My reader is a professor or research lab lead: cards let them reach code, tests and pull requests in one click. Tradeoff: long case studies are less "paper-like" than layout A.
+
+### How the wording fits my reader
+- Each case study says what I personally built, how I checked it, and what I learned, with links to the evidence.
+- Group work says exactly what I built and what my partner owns, and is labeled "in progress."
+- The research page explains why I chose AI research, quotes each posting, and shows dates I checked them. My full personal reflection stays private in Canvas.
+
+### Changed
+- Peer review (Joseph, issue #1) said to add more styling detail. I added a sticky header with an accent bar, a highlighted intro, cards that lift on hover, pill buttons and colored "in progress" labels (commit linked in the issue).
+- Added a career research page with my three postings, linked from the menu and the intro.
+- Updated the group case study with my built intake form (18 tests, PR #2).
+
+### Checked (actually performed)
+| Check | Result |
+|---|---|
+| Employer-source check (Nov 29, 2026) | Palantir and JPMorganChase still posted; MakiPeople closed. Labels on the research page updated |
+| Keyboard (Chrome): Tab through home + research | Focus reached every link; Enter on "Research" opened the page |
+| Phone: home + research | Readable, no sideways scrolling, menu works |
+| Links | All 3 posting links, case-study link and creative-project link work |
+
+**Not checked yet:** Joseph retrying after the styling change (asked in issue #1), screen reader.
+
+### Next
+Get Joseph's retry and close issue #1; have a classmate do the find-my-work task on the final version for Review 4.
