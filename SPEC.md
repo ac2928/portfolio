@@ -4,7 +4,7 @@
 - **Goal:** a personal website that helps a reader understand my direction and inspect my work.
 - **Direction:** AI research (long-term goal). Next step: build research experience through Python/ML projects and undergraduate research. Customer-facing AI delivery is my backup path.
 - **Repository:** https://github.com/ac2928/portfolio
-- **Current stage:** Review 2 (Draft). Live draft: https://ac2928.github.io/portfolio/ with two layouts (A and B) from the same content. Checks run: keyboard, phone and all links (see section 2).
+- **Current stage:** Review 4 (Improve and hand off). Live site: https://ac2928.github.io/portfolio/ with layout B, a career research page, and up-to-date case studies. Waiting on a classmate's review for the final fix and retest (see section 4).
 - Career research (three employer postings and my reflection) is submitted privately in Canvas.
 
 ## 1 · Plan
@@ -111,3 +111,30 @@ Chose **B · Project dashboard** and removed the A/B switch. My reader is a prof
 
 ### Next
 Get the reviewer's retry and close issue #1; have a classmate do the find-my-work task on the final version for Review 4.
+
+## 4 Improve and Hand Off
+
+**Live site:** https://ac2928.github.io/portfolio/ · **Repo:** https://github.com/ac2928/portfolio
+**Task given to classmates (Dec 5, class review post):** on your phone, find my game, my group project role, my code and my resume, then open an issue with what you tried, anything confusing, and one thing to change.
+
+### Real peer review
+- **Issue:** Pending. Waiting on a classmate.
+- **Change:** Pending.
+- **Retest:** Pending.
+
+### Changed (my own check)
+- The Bench & Bolt case study was out of date: it still said my partner owned saving, the queue and status changes, and that my pull request was waiting. I updated it to what is true now: I built those parts too, plus the customer's follow-up flag (47 tests).
+
+### Checks
+| Check | Result |
+|---|---|
+| Group case study matches the team record (SPEC sections 2–3) | Pass after the update above |
+| Phone, keyboard and links | Pass in section 3; re-check after any peer fix |
+
+### Still needs work
+- Screen reader not checked.
+- Separate project pages for the final hand-in (game, group project) are still to come.
+
+### Help received
+- AI (Claude) helped draft wording and this record. I checked every claim against my repos.
+- Classmate review in issue #1 (Review 3).

@@ -64,21 +64,21 @@
         </article>
 
         <article class="case" aria-labelledby="bench-title">
-          <p class="tag">Group project with Nandish · <span class="status">In progress (my part built)</span></p>
+          <p class="tag">Group project with Nandish · <span class="status">Working, final review in progress</span></p>
           <h3 id="bench-title">Bench &amp; Bolt Repair Queue</h3>
           <p class="summary">An app for a simulated bike repair shop (a course customer exercise): staff enter repair requests and track an honest status in one queue.</p>
           <dl class="story">
             <dt>My part</dt>
-            <dd>Member A: the intake form, input validation and its tests. I also review my partner's queue and status work. Nandish owns the database, queue and status changes.</dd>
-            <dt>Done so far</dt>
-            <dd>I set up the shared repo, ran the simulated customer conversation, and drafted the team plan: staff-only intake, 4 stories, the data fields and the status rules (Pending review → Accepted/Declined → Completed). Then I built the intake form: each field is checked, invalid requests save nothing and show a clear error, and I wrote 18 tests first.</dd>
-            <dt>Planned next</dt>
-            <dd>My pull request is waiting for my partner's review. Next, Nandish connects saving and the queue, and I review his pull request.</dd>
+            <dd>I set up the repo, ran the simulated customer conversation and drafted the team plan. I built the intake form and validation (my planned part), and I also built saving, the queue and status changes when that part wasn't ready in time for the first slice.</dd>
+            <dt>What works</dt>
+            <dd>Requests save in SQLite and survive a restart. The queue shows oldest first. Staff accept, decline or complete requests, and the app rejects moves the shop didn't agree to, like Pending review → Completed. I added the customer's one change: a Needs follow-up flag that locks once a request leaves Pending review. 47 tests, Black, Pylint and CI pass.</dd>
+            <dt>Next</dt>
+            <dd>A classmate runs it from the README and tries one task; I fix what they find and retest.</dd>
           </dl>
           <p class="links">
             <a href="https://github.com/ac2928/bench-and-bolt">Code</a>
-            <a href="https://github.com/ac2928/bench-and-bolt/pull/2">My pull request</a>
-            <a href="https://github.com/ac2928/bench-and-bolt/blob/main/SPEC.md">Team plan</a>
+            <a href="https://github.com/ac2928/bench-and-bolt/pulls?q=is%3Apr">Pull requests</a>
+            <a href="https://github.com/ac2928/bench-and-bolt/blob/main/SPEC.md">Team record</a>
           </p>
         </article>
       </div>
