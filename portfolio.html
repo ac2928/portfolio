@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building This Portfolio · Aarav Chopra</title>
+  <meta name="description" content="Case study: how I planned, built and checked my portfolio site for an AI research reader.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-layout="b">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="name" href="index.html">Aarav Chopra</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <p class="eyebrow">Portfolio project · individual · IS218</p>
+      <h1>Building this portfolio</h1>
+      <p class="lede">How I planned, built and checked this site so a professor or research lab lead can quickly find evidence that I can do the work.</p>
+      <p class="actions">
+        <a class="button" href="index.html">Open the site</a>
+        <a class="button secondary" href="https://github.com/ac2928/portfolio">See the code</a>
+        <a class="button secondary" href="https://github.com/ac2928/portfolio/blob/main/SPEC.md">Project record</a>
+      </p>
+    </section>
+
+    <article class="case">
+      <h2>The problem</h2>
+      <p>My long-term goal is AI research. A professor deciding whether to take me on for undergraduate research needs to see tested code, how I think, and what I personally built, in a few clicks, on a laptop or a phone.</p>
+
+      <h2>Target role</h2>
+      <p>One posting I researched is the <strong>JPMorganChase AI Research Associate</strong> internship. It's a future target, since it's for PhD students. One responsibility it lists: <em>"Ability to deliver modular, optimized, high-quality Python code with tests."</em> That's why every case study on this site links straight to code and tests. <a href="research.html">See all three postings</a>.</p>
+
+      <h2>Who I built it for</h2>
+      <p>I compared two readers: a professor or research lab lead, and a tech internship recruiter. I chose the <strong>professor</strong> because it matches my AI research direction. The recruiter is a second reader, so my resume, GitHub and LinkedIn are always one click away.</p>
+
+      <h2>My layout decision</h2>
+      <dl class="story">
+        <dt>Two options, same content</dt>
+        <dd><strong>A · Research notebook:</strong> one calm column, like a short paper (inspired by distill.pub). <strong>B · Project dashboard:</strong> project cards in a grid (inspired by GitHub's pinned repo cards). I built both and switched between them with only CSS.</dd>
+        <dt>What I chose and why</dt>
+        <dd>I chose <strong>B</strong>, because a professor can see every project and reach its code and tests in one click. The tradeoff is that long write-ups read better in A, so I gave each main project its own full page, like <a href="game.html">my game case study</a>.</dd>
+      </dl>
+
+      <h2>Checks I ran</h2>
+      <ul>
+        <li><strong>Keyboard:</strong> in Chrome, I pressed Tab through the home page and research page. Focus reached every link, and Enter opened them.</li>
+        <li><strong>Phone:</strong> both pages were readable, with no sideways scrolling, and the links were easy to tap.</li>
+        <li><strong>Links:</strong> I clicked every link (case studies, postings, resume, GitHub, LinkedIn, email). I rechecked the postings on Nov 29 and labeled the closed one as closed.</li>
+      </ul>
+
+      <h2>Peer review: what a classmate found and what changed</h2>
+      <dl class="story">
+        <dt>Issue</dt>
+        <dd>A classmate reviewed the site and said it needed more styling detail (<a href="https://github.com/ac2928/portfolio/issues/1">issue #1</a>).</dd>
+        <dt>What I changed</dt>
+        <dd>I added a sticky header with an accent bar, a highlighted intro, cards that lift on hover, pill-shaped buttons and colored status labels.</dd>
+        <dt>When they looked again</dt>
+        <dd>The classmate re-opened the site, said it looked more polished and finished, and the issue was closed.</dd>
+      </dl>
+
+      <h2>How AI helped, and what I kept or changed</h2>
+      <p>I chose the reader, the two layouts, the content and the wording of my intro. AI (Claude) helped turn those decisions into HTML and CSS and helped me organize the write-ups. I checked every claim against my own repos. For example, I found my group case study was out of date (it still said my partner owned parts I ended up building), so I rewrote it to match what's true. I also kept "in progress" labels on unfinished work instead of making it sound done.</p>
+
+      <h2>Limits and next steps</h2>
+      <p>I haven't tested it with a screen reader yet. Next, I'll add the group project's full case study and keep the research page's posting dates up to date.</p>
+
+      <p class="links">
+        <a href="index.html">Live site</a>
+        <a href="https://github.com/ac2928/portfolio">Code</a>
+        <a href="https://github.com/ac2928/portfolio/issues/1">Peer issue #1</a>
+        <a href="research.html">Career research</a>
+        <a href="resume.pdf">Resume</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <p>Aarav Chopra · 2026 · <a href="https://github.com/ac2928/portfolio">Site code on GitHub</a></p>
+  </footer>
+</body>
+</html>
