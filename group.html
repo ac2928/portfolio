@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bench &amp; Bolt Repair Queue · Aarav Chopra</title>
+  <meta name="description" content="Group case study: Bench &amp; Bolt, a repair request queue for a simulated bike shop, and what I built in it.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-layout="b">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="name" href="index.html">Aarav Chopra</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <p class="eyebrow">Group project with Nandish · IS218 Customer Studio</p>
+      <h1>Bench &amp; Bolt Repair Queue</h1>
+      <p class="lede">A staff app for a simulated bike repair shop. The coordinator enters a walk-in repair request, sees every request in one queue, and moves it through statuses the shop agreed to, so riders always get an honest answer.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/ac2928/bench-and-bolt">See the code</a>
+        <a class="button secondary" href="https://github.com/ac2928/bench-and-bolt#run-it">Try it (run steps)</a>
+        <a class="button secondary" href="https://github.com/ac2928/bench-and-bolt/blob/main/SPEC.md">Team record</a>
+      </p>
+    </section>
+
+    <article class="case">
+      <h2>The customer and their goal</h2>
+      <p>The customer is Maya Chen, owner of a fictional bike shop (a simulated customer from the course's customer kit). Repair requests arrived on scraps of paper and in messages. She needed one queue so staff can review each request and give an honest status. We chose staff-only intake: the coordinator enters requests, so riders can't change anything.</p>
+
+      <h2>What I built</h2>
+      <dl class="story">
+        <dt>Plan and setup</dt>
+        <dd>I set up the shared repo, ran the simulated customer conversation, and wrote the team plan: 4 stories, the data fields and the status rules.</dd>
+        <dt>Intake form and validation (my planned part)</dt>
+        <dd>The form checks every field. A blank problem, a bike type that isn't city, road or other, or text that's too long saves nothing and shows a clear error (<a href="https://github.com/ac2928/bench-and-bolt/pull/2">PR #2</a>).</dd>
+        <dt>Saving, queue and status rules</dt>
+        <dd>This was planned as my partner's part. It wasn't in the repo in time for the first slice, so I built it: SQLite saving, the queue (oldest first), the request page and the status buttons (<a href="https://github.com/ac2928/bench-and-bolt/pull/3">PR #3</a>).</dd>
+        <dt>The customer's change</dt>
+        <dd>The Needs follow-up flag (<a href="https://github.com/ac2928/bench-and-bolt/pull/4">PR #4</a>), plus the README setup steps.</dd>
+      </dl>
+
+      <h2>How one request moves</h2>
+      <ol>
+        <li><strong>Enter:</strong> the coordinator fills in the form (rider label, bike type, problem, preferred day). It's saved in SQLite as <strong>Pending review</strong>.</li>
+        <li><strong>Queue:</strong> it shows up in the queue, oldest first, with the exact values entered.</li>
+        <li><strong>Decide:</strong> staff mark it <strong>Accepted</strong> or <strong>Declined</strong>. Accepted can then become <strong>Completed</strong>. Completed and Declined are final.</li>
+        <li><strong>Handoff:</strong> the request page shows the same status as the queue and a clear next step, for example "The shop will take this repair. This does not reserve a time or charge anything." It never says "booked" or "paid."</li>
+      </ol>
+
+      <h2>Where it could fail, and what I checked</h2>
+      <dl class="story">
+        <dt>Skipping a step</dt>
+        <dd>Staff could try to mark a Pending request as Completed. I sent that directly to the app for request #5, and it was rejected ("That status change is not allowed."). #5 stayed Pending review.</dd>
+        <dt>Losing requests</dt>
+        <dd>I entered requests, moved them to Accepted, Completed and Declined, restarted the app, and they were all still there with the same status.</dd>
+        <dt>Bad input</dt>
+        <dd>A blank problem or an unsupported bike type saves nothing and shows an error.</dd>
+        <dt>Automated checks</dt>
+        <dd>47 tests pass, written before the code, plus Black, Pylint (10/10) and GitHub Actions on every push.</dd>
+      </dl>
+
+      <h2>The customer's requested change</h2>
+      <p>Maya asked: "Could I mark a pending inquiry <strong>Needs follow-up</strong>, so I can find the questions I still need to ask?" I built it as a yes/no flag, not a new status, so the status rules stayed the same. It can only be changed while a request is Pending review. After that it stays visible but locked. It survives a restart, and the queue and request page always match. I also tried changing it on a completed request directly, and it was rejected.</p>
+
+      <h2>Real peer review</h2>
+      <p>I posted setup steps and a task for classmates on Dec 5 (make a request, flag it, accept it, complete it). No classmate issue has come in yet. When one does, I'll make the change, have them retry, and add it here.</p>
+
+      <h2>Simulated customer feedback (not a real review)</h2>
+      <p>I showed the simulated customer my evidence: a city bike from Pending review to Completed, the rejected Pending → Completed attempt, the restart and the follow-up flag. She accepted it conditionally. Still unverified: an outside person running it from the README, and it has no login, so it's only safe as a local staff tool.</p>
+
+      <h2>My teammate's work that I reviewed</h2>
+      <p>Nandish made a styled queue dashboard mockup. I compared it with our plain table in our design experiment. We kept the plain table for now, because the mockup used fields the customer agreed not to collect (rider name, phone, bike make and color). Styling ideas from it can be added later using only the agreed fields.</p>
+
+      <h2>How I checked AI-assisted work</h2>
+      <p>AI (Claude) helped draft code and tests. I wrote the tests first and watched them fail before the code existed, then ran every check myself: tests, the browser walkthrough, the restart and the rejected actions.</p>
+
+      <h2>Limits</h2>
+      <p>There's no login, so it must stay a local staff tool and not go on the public internet. A real classmate's review and retry are still pending.</p>
+
+      <p class="links">
+        <a href="https://github.com/ac2928/bench-and-bolt">Code</a>
+        <a href="https://github.com/ac2928/bench-and-bolt/pulls?q=is%3Apr">My pull requests</a>
+        <a href="https://github.com/ac2928/bench-and-bolt/blob/main/SPEC.md">Team record</a>
+        <a href="https://github.com/ac2928/bench-and-bolt/blob/main/customer-kit/CUSTOMER-NOTES.md">Customer notes</a>
+        <a href="index.html#work">← Back to all work</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <p>Aarav Chopra · 2026 · <a href="https://github.com/ac2928/portfolio">Site code on GitHub</a></p>
+  </footer>
+</body>
+</html>
