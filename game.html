@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sneaky Robot RPS · Aarav Chopra</title>
+  <meta name="description" content="Case study: Sneaky Robot RPS, a rock-paper-scissors game with accounts, saved results and a robot that predicts your next move.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-layout="b">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="name" href="index.html">Aarav Chopra</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <p class="eyebrow">Creative project · individual · IS218</p>
+      <h1>Sneaky Robot RPS</h1>
+      <p class="lede">A rock-paper-scissors game where you sign in, play against a robot that tries to predict your next move, and come back later to find your saved results. The robot tells you what it guessed after every round.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/ac2928/sneaky-robot-rps">See the code</a>
+        <a class="button secondary" href="https://github.com/ac2928/sneaky-robot-rps#run-it-on-your-computer">Try it (run steps)</a>
+        <a class="button secondary" href="https://github.com/ac2928/sneaky-robot-rps/blob/main/SPEC.md">Project record</a>
+      </p>
+    </section>
+
+    <article class="case">
+      <h2>The problem</h2>
+      <p>I wanted a robot opponent that feels sneaky, like it's learning your habits, while keeping each player's account and saved results private and safe.</p>
+
+      <h2>What I built</h2>
+      <p>A player can sign up, sign in, play rounds against Sneaky Robot, see their wins, losses and ties on a private dashboard, change their display name and password, and sign out. Results are saved on the server, so they're still there after signing back in.</p>
+      <p>I built on the course's Bot Lab starter (Flask, Flask-Login, SQLite) so accounts and saving started from a checked foundation. My own work is the Sneaky Robot and showing its guess.</p>
+
+      <h2>My design decision</h2>
+      <dl class="story">
+        <dt>The robot</dt>
+        <dd>Sneaky Robot looks at what I usually play right after my last move, guesses I'll do it again, and plays the move that beats it. With no pattern yet, it plays rock.</dd>
+        <dt>Why a Strategy function</dt>
+        <dd>Each robot is its own small function. Adding mine didn't change the game code, and I could test it by itself. I split it into <code>sneaky_guess</code> (the prediction) and <code>sneaky_robot</code> (the move), so I could show the guess without changing how it plays.</dd>
+      </dl>
+
+      <h2>How one round gets saved</h2>
+      <ol>
+        <li>I click a move on the game page. The browser sends it to <code>/rounds/&lt;id&gt;/move</code> in <code>app/game.py</code>.</li>
+        <li>The app checks that this round belongs to me. If not, it shows "Not found."</li>
+        <li>It loads only my earlier, finished rounds and gives them to Sneaky Robot, never my current move.</li>
+        <li>The robot picks its move, and <code>outcome()</code> in <code>app/rules.py</code> decides win, loss or tie.</li>
+        <li>The app saves my move, the robot's move and the result in the <code>rounds</code> table in SQLite, tied to my user ID.</li>
+        <li>My dashboard reads only rounds with my user ID, so other players can't see them.</li>
+      </ol>
+
+      <h2>Where it could fail, and what I tested</h2>
+      <dl class="story">
+        <dt>The robot could cheat</dt>
+        <dd>If it saw my current move, it would always win. <code>test_sneaky_robot_never_sees_my_current_move</code> proves it only gets earlier rounds.</dd>
+        <dt>Someone could open another player's round</dt>
+        <dd>Every round lookup also checks my user ID. I opened my round's address from a second account and got "Not found."</dd>
+        <dt>A refresh could save a round twice</dt>
+        <dd>The save only happens if the round has no result yet. I refreshed a result page and the dashboard count stayed the same.</dd>
+      </dl>
+
+      <h2>Peer review: what a classmate found and what changed</h2>
+      <dl class="story">
+        <dt>Issue</dt>
+        <dd>A classmate played the game and suggested "power cards," including seeing the robot's prediction (<a href="https://github.com/ac2928/sneaky-robot-rps/issues/2">issue #2</a>).</dd>
+        <dt>What I changed</dt>
+        <dd>After every round, the robot now says "I guessed you would play ___, so I played ___" (or "No pattern yet"). I wrote the tests first (<a href="https://github.com/ac2928/sneaky-robot-rps/pull/3">pull request #3</a>). The other card ideas would change the rules and how results are saved, so I left them for later.</dd>
+        <dt>When they tried again</dt>
+        <dd>The classmate checked the new message, said it made sense, and the issue was closed.</dd>
+      </dl>
+
+      <h2>Checks</h2>
+      <ul>
+        <li>42 automated tests pass, plus Black, Pylint (10/10) and GitHub Actions on every push.</li>
+        <li>Browser: wrong password shows a clear error; changing my display name and password worked; after signing out and back in, my results were still there.</li>
+      </ul>
+
+      <h2>How I checked AI-assisted work</h2>
+      <p>I used AI to help write code, so I wrote my tests first and watched them fail before the robot existed. I expected the AI might let the robot see my current move, so I wrote a test for that. My tests also caught a real mistake: the database only allowed the two original robots, so I fixed <code>app/db.py</code>. Next time I'll ask the AI to list every place a new feature has to be added, then check each one with a test.</p>
+
+      <h2>Limits and next steps</h2>
+      <p>It runs on your own computer, not online. Playwright browser tests aren't written yet.</p>
+
+      <p class="links">
+        <a href="https://github.com/ac2928/sneaky-robot-rps">Code</a>
+        <a href="https://github.com/ac2928/sneaky-robot-rps/issues/2">Peer issue #2</a>
+        <a href="https://github.com/ac2928/sneaky-robot-rps/pull/3">Change (PR #3)</a>
+        <a href="https://github.com/ac2928/sneaky-robot-rps/blob/main/tests/test_sneaky.py">My tests</a>
+        <a href="index.html#work">← Back to all work</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <p>Aarav Chopra · 2026 · <a href="https://github.com/ac2928/portfolio">Site code on GitHub</a></p>
+  </footer>
+</body>
+</html>

@@ -41,25 +41,21 @@
 
       <div class="cases">
         <article class="case" aria-labelledby="robot-title">
-          <p class="tag">Individual project · <span class="status">In progress (3 of 4 reviews)</span></p>
+          <p class="tag">Individual project · <span class="status">Finished (4 reviews)</span></p>
           <h3 id="robot-title">Sneaky Robot RPS</h3>
           <p class="summary">A rock-paper-scissors web game where a robot tries to predict your next move. Players sign up, play, and get their results saved to a private dashboard.</p>
           <dl class="story">
             <dt>Problem</dt>
             <dd>Make a robot opponent that feels sneaky, while keeping accounts and saved results secure.</dd>
             <dt>My decision</dt>
-            <dd>I built on the course's Bot Lab foundation (Flask, Flask-Login, SQLite) and added my Sneaky Robot as a Strategy function: it guesses the move I usually play after my last move and beats it. Adding it didn't change the game code.</dd>
+            <dd>I built on the course's Bot Lab foundation (Flask, Flask-Login, SQLite) and added my Sneaky Robot as a Strategy function: it guesses the move I usually play after my last move and beats it. After a classmate's review, it also tells you what it guessed.</dd>
             <dt>How I checked it</dt>
-            <dd>I wrote my tests first, including one proving the robot never sees the player's current move. 37 tests, Black, Pylint (10/10) and GitHub Actions CI pass. I also played it in the browser, restarted the server, and confirmed rounds were still saved and private pages were blocked after sign-out.</dd>
-            <dt>What I learned</dt>
-            <dd>My test caught a database rule that only allowed the two original robots. Next time I'll list every place a new feature must be registered before coding.</dd>
-            <dt>Planned next</dt>
-            <dd>Dashboard history, account settings checks, and a classmate review.</dd>
+            <dd>I wrote my tests first, including one proving the robot never sees the player's current move. 42 tests, Black, Pylint (10/10) and GitHub Actions CI pass. In the browser I checked saved results after signing back in, account updates, and that a second account can't open my rounds.</dd>
           </dl>
           <p class="links">
+            <a class="button" href="game.html">Read the full case study</a>
             <a href="https://github.com/ac2928/sneaky-robot-rps">Code</a>
-            <a href="https://github.com/ac2928/sneaky-robot-rps/pull/1">Pull request</a>
-            <a href="https://github.com/ac2928/sneaky-robot-rps/blob/main/tests/test_sneaky.py">My tests</a>
+            <a href="https://github.com/ac2928/sneaky-robot-rps/issues/2">Peer review</a>
           </p>
         </article>
 
